@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<meta name="description" content="Tu calendario personal de rutinas y hábitos.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="My Routine">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>My Routine</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#131b2d;--panel2:#1a2540;--line:#2a3650;--text:#f4f7fb;--muted:#9aa8bd;--green:#42d392;--red:#ff707e;--blue:#85a9ff;--gold:#e8c77a;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 500px at 50% -20%,#1e3157 0%,transparent 60%),var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--text);min-height:100vh}button,input{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);padding:10px 13px}button:active{transform:scale(.98)}button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.app{max-width:980px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 15px calc(30px + env(safe-area-inset-bottom))}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:5px 0 20px}.brand{font-weight:900;letter-spacing:.12em;font-size:20px}.sub{color:var(--muted);font-size:11px;letter-spacing:.13em;margin-top:4px}.mark{width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,#253d68,#17223b);display:grid;place-items:center;font-size:21px;border:1px solid #344665}.tabs{display:flex;gap:8px;margin-bottom:16px}.tab{flex:1;background:transparent;color:var(--muted)}.tab.active{background:var(--text);color:#101827;border-color:var(--text);font-weight:800}.panel{background:linear-gradient(160deg,rgba(24,35,58,.98),rgba(17,26,44,.98));border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px;box-shadow:0 12px 35px rgba(0,0,0,.13)}.monthbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.monthname{font-size:22px;font-weight:800}.year{font-size:13px;color:var(--muted);margin-top:2px}.nav{display:flex;gap:6px}.nav button{padding:8px 11px}.todaybtn{font-size:12px}.week,.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.week div{text-align:center;color:var(--muted);font-size:11px;padding:5px 0}.day{padding:0;min-height:61px;border-radius:12px;background:#111a2c;border:1px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;position:relative}.day.out{opacity:.35}.day.selected{border:2px solid var(--blue);background:#243553}.day.today .num{color:var(--gold);font-weight:900}.num{font-size:14px}.dot{width:6px;height:6px;border-radius:50%;background:#73839b}.dot.done{background:var(--green)}.dot.missed{background:var(--red)}.dot.pending{background:var(--gold)}.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:13px;color:var(--muted);font-size:11px}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:7px;height:7px;border-radius:50%;display:inline-block}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.section-head h2{margin:0;font-size:17px}.date-label{color:var(--muted);font-size:12px;margin-bottom:5px;text-transform:capitalize}.status{font-size:11px;padding:6px 9px;border-radius:99px;background:#29364c;color:var(--muted);white-space:nowrap}.status.done{background:#143c32;color:var(--green)}.status.missed{background:#482630;color:var(--red)}.status.progress{background:#4a3b1c;color:var(--gold)}.progressrow{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:16px 0 7px}.bar{height:7px;border-radius:99px;background:#263249;overflow:hidden}.barin{height:100%;width:0;background:linear-gradient(90deg,#47c997,#85d9bd);border-radius:99px;transition:width .2s}.tasks{display:flex;flex-direction:column;gap:7px;margin-top:12px}.task{display:flex;align-items:center;gap:10px;background:#111a2c;border:1px solid #26334b;border-radius:12px;padding:11px 10px}.task input{width:19px;height:19px;accent-color:var(--green);flex-shrink:0}.task .tasktext{flex:1;min-width:0;overflow-wrap:anywhere;font-size:14px}.task.checked .tasktext{text-decoration:line-through;color:#8190a6}.delete{background:transparent;border:0;color:#8795aa;padding:4px 7px;font-size:18px}.addrow{display:flex;gap:8px;margin-top:12px}.repeatbox{margin-top:13px;padding:12px;background:#111a2c;border:1px solid #26334b;border-radius:13px}.repeatbox h3{font-size:13px;margin:0 0 9px}.repeatcontrols{display:grid;grid-template-columns:1fr;gap:8px}.repeatcontrols select{width:100%;background:#0c1424;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px}.weekday-picks{display:flex;flex-wrap:wrap;gap:6px}.weekday-picks label{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:4px;background:#1b2940;padding:6px 8px;border-radius:9px}.weekday-picks input{accent-color:var(--green)}.repeat-note{font-size:11px;color:var(--muted);line-height:1.4;margin:8px 0 0}.addrow input{min-width:0;flex:1;background:#0c1424;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px 12px}.primary{background:var(--text);color:#111827;border-color:var(--text);font-weight:800}.resultrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.resultrow button{font-weight:750}.donebtn{border-color:#27644f;color:var(--green);background:#16372f}.missbtn{border-color:#78414a;color:var(--red);background:#3a2029}.mutedbtn{background:transparent;color:var(--muted)}.empty{text-align:center;padding:23px 12px;color:var(--muted);background:#111a2c;border-radius:13px;font-size:13px}.statsgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#111a2c;border:1px solid #26334b;border-radius:13px;padding:13px}.stat strong{font-size:27px;display:block;line-height:1.1}.stat span{font-size:11px;color:var(--muted)}.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}.blue{color:var(--blue)}.foot{color:var(--muted);font-size:11px;text-align:center;margin-top:22px;line-height:1.5}.toolbar{display:flex;gap:7px;flex-wrap:wrap}.toolbar button{font-size:12px}.yearnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.yearnav strong{font-size:20px}.monthstats{display:flex;flex-direction:column;gap:10px}.monthline{display:grid;grid-template-columns:72px 1fr 28px;align-items:center;gap:8px;font-size:12px;color:var(--muted)}.monthline .mini{height:7px;background:#27334a;border-radius:99px;overflow:hidden}.monthline .mini div{height:100%;background:var(--green)}.tracker-wrap{overflow-x:auto;margin-top:12px}.tracker{border-collapse:separate;border-spacing:3px;min-width:max-content;width:100%}.tracker th{font-size:10px;color:var(--muted);font-weight:600;padding:4px 2px;position:sticky;top:0;background:#17233a}.tracker th:first-child{position:sticky;left:0;z-index:2;text-align:left;min-width:125px}.tracker td:first-child{position:sticky;left:0;background:#17233a;z-index:1;color:var(--text);font-size:11px;max-width:125px;min-width:125px;overflow-wrap:anywhere;padding:6px;border-radius:6px}.tracker td.cell{width:24px;min-width:24px;height:25px;padding:0;border-radius:5px;background:#05070c;border:1px solid #252d3c;cursor:pointer}.tracker td.cell.done{background:var(--green);border-color:#42d392}.tracker td.cell.future{background:#263249;border-color:#303d54;cursor:default}.tracker td.cell.na{background:transparent;border-color:transparent;cursor:default}.tracker td.cell:focus{outline:2px solid var(--blue);outline-offset:1px}.tracker-legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:12px}.tracker-legend span{display:flex;align-items:center;gap:5px}.tracker-legend i{width:11px;height:11px;border-radius:3px;display:inline-block}.tracker-month{display:flex;align-items:center;justify-content:space-between;gap:10px}.tracker-month strong{font-size:17px}.tracker-empty{padding:18px;background:#111a2c;border-radius:12px;color:var(--muted);font-size:13px;text-align:center}.notice{font-size:12px;color:var(--muted);line-height:1.5}.hide{display:none!important}@media(min-width:760px){.main-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:start}.main-grid .panel{margin-bottom:0}.day{min-height:72px}.app{padding-top:35px}}@media(max-width:380px){.app{padding-left:10px;padding-right:10px}.panel{padding:12px}.day{min-height:52px}.week,.calendar{gap:4px}.monthname{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div><div class="brand">MY ROUTINE</div><div class="sub">TU CONSTANCIA, DÍA A DÍA</div></div><div class="mark">✓</div></header>
+<div class="tabs"><button class="tab active" id="tabCalendar">Calendario</button><button class="tab" id="tabHabits">Hábitos</button><button class="tab" id="tabStats">Estadísticas</button></div>
+<main id="calendarView">
+ <div class="main-grid">
+  <section class="panel">
+   <div class="monthbar"><div><div class="monthname" id="monthName">Mes</div><div class="year" id="yearName">Año</div></div><div class="nav"><button id="prevMonth" aria-label="Mes anterior">‹</button><button class="todaybtn" id="goToday">Hoy</button><button id="nextMonth" aria-label="Mes siguiente">›</button></div></div>
+   <div class="week" id="weekdays"></div><div class="calendar" id="calendar"></div>
+   <div class="legend"><span><i style="background:var(--green)"></i>Cumplido</span><span><i style="background:var(--red)"></i>No cumplido</span><span><i style="background:var(--gold)"></i>Pendiente</span><span><i style="background:#73839b"></i>Sin rutina</span></div>
+  </section>
+  <section class="panel">
+   <div class="date-label" id="dateLabel"></div>
+   <div class="section-head"><h2>Mi rutina</h2><span class="status" id="dayStatus">Sin rutina</span></div>
+   <div id="taskArea"></div>
+   <div class="progressrow"><span>Progreso de actividades</span><strong id="progressText">0/0</strong></div><div class="bar"><div class="barin" id="progressBar"></div></div>
+   <div class="addrow"><input id="taskInput" type="text" maxlength="90" placeholder="Ej. Entrenar baloncesto…"><button class="primary" id="addTask">Solo este día</button></div>
+   <div class="repeatbox">
+    <h3>↻ Crear hábito recurrente</h3>
+    <div class="repeatcontrols">
+     <input id="repeatInput" type="text" maxlength="90" placeholder="Ej. Leer 20 minutos…" style="width:100%;background:#0c1424;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px">
+     <select id="repeatFrequency" aria-label="Frecuencia del hábito"><option value="weekly">Cada semana, este día</option><option value="daily">Todos los días</option><option value="custom">Elegir días de la semana</option></select>
+     <div id="weekdayPicks" class="weekday-picks hide">
+      <label><input type="checkbox" value="1"> Lun</label><label><input type="checkbox" value="2"> Mar</label><label><input type="checkbox" value="3"> Mié</label><label><input type="checkbox" value="4"> Jue</label><label><input type="checkbox" value="5"> Vie</label><label><input type="checkbox" value="6"> Sáb</label><label><input type="checkbox" value="0"> Dom</label>
+     </div>
+     <button class="primary" id="addRecurring">+ Guardar hábito recurrente</button>
+    </div>
+    <p class="repeat-note">El hábito aparecerá en las fechas correspondientes desde el día seleccionado. Puedes marcar cada repetición por separado.</p>
+   </div>
+   <div class="resultrow"><button class="donebtn" id="markDone">✓ Cumplí</button><button class="missbtn" id="markMissed">✕ No cumplí</button></div>
+   <button class="mutedbtn" id="clearStatus" style="width:100%;margin-top:5px;font-size:12px">Quitar resultado y dejar pendiente</button>
+   <div class="notice" style="margin-top:12px">Puedes crear una rutina distinta para cada fecha. Tus cambios se guardan automáticamente en este dispositivo.</div>
+  </section>
+ </div>
+</main>
+<main id="habitsView" class="hide">
+ <section class="panel">
+  <div class="section-head"><h2>Mapa de hábitos</h2><span class="status">Seguimiento visual</span></div>
+  <p class="notice" style="margin:0 0 13px">Cada fila representa un hábito recurrente y cada cuadrito un día en que te correspondía hacerlo. Verde significa cumplido; negro significa que no lo marcaste como cumplido.</p>
+  <div class="tracker-month"><button id="habitPrevMonth" aria-label="Mes anterior">‹</button><strong id="habitMonthName">Mes año</strong><button id="habitNextMonth" aria-label="Mes siguiente">›</button></div>
+  <div id="habitTracker" class="tracker-wrap"></div>
+  <div class="tracker-legend"><span><i style="background:var(--green)"></i>Cumplido</span><span><i style="background:#05070c;border:1px solid #39445a"></i>No cumplido</span><span><i style="background:#263249"></i>Fecha futura</span><span><i style="background:transparent;border:1px solid #39445a"></i>No correspondía</span></div>
+ </section>
+ <section class="panel"><h2 style="font-size:16px;margin:0 0 8px">Tus hábitos creados</h2><div id="habitList"></div></section>
+</main>
+<main id="statsView" class="hide">
+ <section class="panel">
+  <div class="yearnav"><button id="prevYear">‹</button><strong id="statsYear">2026</strong><button id="nextYear">›</button></div>
+  <div class="statsgrid">
+   <div class="stat"><strong class="green" id="yearDone">0</strong><span>Días cumplidos</span></div>
+   <div class="stat"><strong class="red" id="yearMissed">0</strong><span>No cumplidos</span></div>
+   <div class="stat"><strong class="gold" id="yearPending">0</strong><span>Pendientes</span></div>
+  </div>
+  <p class="notice" id="yearNote" style="margin:12px 0 0">Los pendientes solo incluyen fechas de hoy o anteriores que tienen actividades y aún no tienen resultado. Los días sin rutina no cuentan.</p>
+ </section>
+ <section class="panel"><h2 style="font-size:17px;margin:0 0 14px">Progreso por mes</h2><div class="monthstats" id="monthStats"></div></section>
+ <section class="panel"><h2 style="font-size:17px;margin:0 0 10px">Respaldo de tus datos</h2><p class="notice">Descarga una copia de tus rutinas y resultados para guardarla o pasarla a otro dispositivo. Puedes restaurarla aquí después.</p><div class="toolbar"><button id="exportBtn">↓ Exportar respaldo</button><button id="importBtn">↑ Importar respaldo</button><input type="file" id="importFile" accept="application/json,.json" class="hide"></div></section>
+</main>
+<div class="foot">MY ROUTINE · Tus rutinas se guardan localmente en tu navegador.<br>Exporta un respaldo de vez en cuando para no perder tu historial.</div>
+</div>
+<script>
+(()=>{
+ 'use strict';
+ const KEY='myRoutineStandalone_v1';
+ const $=id=>document.getElementById(id);
+ const today=new Date(); const todayKey=fmt(today);
+ const monthNames=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+ const weekdayNames=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+ let data=loadData(); let current=new Date(today.getFullYear(),today.getMonth(),1); let selected=todayKey; let statsYear=today.getFullYear(); let habitMonth=new Date(today.getFullYear(),today.getMonth(),1);
+ function fmt(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+ function dateFrom(key){return new Date(key+'T12:00:00')}
+ function loadData(){try{const raw=localStorage.getItem(KEY);if(!raw)return {routines:{},statuses:{},recurring:[],recurringDone:{},recurringSkipped:{}};const d=JSON.parse(raw);return {routines:d.routines&&typeof d.routines==='object'?d.routines:{},statuses:d.statuses&&typeof d.statuses==='object'?d.statuses:{},recurring:Array.isArray(d.recurring)?d.recurring:[],recurringDone:d.recurringDone&&typeof d.recurringDone==='object'?d.recurringDone:{},recurringSkipped:d.recurringSkipped&&typeof d.recurringSkipped==='object'?d.recurringSkipped:{}}}catch(e){return {routines:{},statuses:{},recurring:[],recurringDone:{},recurringSkipped:{}}}}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){alert('No se pudieron guardar los datos del navegador. Exporta un respaldo para proteger tu historial.')}}
+ function tasksFor(key){
+  const fixed=(Array.isArray(data.routines[key])?data.routines[key]:[]).map((t,i)=>({...t,kind:'fixed',index:i}));
+  const d=dateFrom(key), weekday=d.getDay();
+  const recurring=(data.recurring||[]).filter(h=>key>=h.startDate&&h.days.includes(weekday)&&!(data.recurringSkipped[key]||[]).includes(h.id)).map(h=>({text:h.text,done:!!(data.recurringDone[key]||{})[h.id],kind:'recurring',recurringId:h.id}));
+  return fixed.concat(recurring);
+ }
+ function hasTasks(key){return tasksFor(key).length>0}
+ function statusFor(key){return data.statuses[key]||''}
+ function pendingFor(key){return key<=todayKey&&hasTasks(key)&&!statusFor(key)}
+ function monthKeys(y,m){const n=new Date(y,m+1,0).getDate();return Array.from({length:n},(_,i)=>fmt(new Date(y,m,i+1)))}
+ function getCounts(keys){let done=0,missed=0,pending=0;keys.forEach(k=>{if(statusFor(k)==='done')done++;else if(statusFor(k)==='missed')missed++;else if(pendingFor(k))pending++});return {done,missed,pending}}
+ function switchTab(tab){$('calendarView').classList.toggle('hide',tab!=='calendar');$('habitsView').classList.toggle('hide',tab!=='habits');$('statsView').classList.toggle('hide',tab!=='stats');$('tabCalendar').classList.toggle('active',tab==='calendar');$('tabHabits').classList.toggle('active',tab==='habits');$('tabStats').classList.toggle('active',tab==='stats');if(tab==='stats')renderStats();if(tab==='habits')renderHabitTracker()}
+ function renderCalendar(){
+  $('monthName').textContent=monthNames[current.getMonth()];$('yearName').textContent=current.getFullYear();
+  $('weekdays').innerHTML=weekdayNames.map(x=>`<div>${x}</div>`).join('');
+  const first=new Date(current.getFullYear(),current.getMonth(),1);const offset=(first.getDay()+6)%7;const start=new Date(first);start.setDate(first.getDate()-offset);
+  let html='';for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const key=fmt(d);const state=statusFor(key);const dot=state==='done'?'done':state==='missed'?'missed':pendingFor(key)?'pending':hasTasks(key)?'pending':'';const cls=[d.getMonth()!==current.getMonth()?'out':'',key===selected?'selected':'',key===todayKey?'today':''].filter(Boolean).join(' ');html+=`<button class="day ${cls}" data-date="${key}" aria-label="${key}"><span class="num">${d.getDate()}</span>${dot?`<i class="dot ${dot}"></i>`:''}</button>`}
+  $('calendar').innerHTML=html;$('calendar').querySelectorAll('[data-date]').forEach(btn=>btn.addEventListener('click',()=>{selected=btn.dataset.date;const d=dateFrom(selected);current=new Date(d.getFullYear(),d.getMonth(),1);render()}));
+ }
+ function renderDay(){const d=dateFrom(selected);$('dateLabel').textContent=d.toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long',year:'numeric'});const arr=tasksFor(selected);const done=arr.filter(t=>t.done).length;const state=statusFor(selected);let text=state==='done'?'Cumplido':state==='missed'?'No cumplido':arr.length?'Pendiente':'Sin rutina';let cls=state==='done'?'done':state==='missed'?'missed':'';if(!state&&arr.length&&done>0) {text='En progreso';cls='progress'}$('dayStatus').textContent=text;$('dayStatus').className='status '+cls;
+  if(!arr.length){$('taskArea').innerHTML='<div class="empty">Todavía no hay actividades para este día.<br>Añade tu primera rutina abajo.</div>'}else{$('taskArea').innerHTML='<div class="tasks">'+arr.map((t,i)=>`<label class="task ${t.done?'checked':''}"><input type="checkbox" data-task="${i}" ${t.done?'checked':''}><span class="tasktext"></span><button class="delete" data-delete="${i}" aria-label="Eliminar actividad">×</button></label>`).join('')+'</div>';arr.forEach((t,i)=>{const row=$('taskArea').querySelectorAll('.task')[i];row.querySelector('.tasktext').textContent=t.text});$('taskArea').querySelectorAll('[data-task]').forEach(el=>el.addEventListener('change',()=>{const i=+el.dataset.task;const task=tasksFor(selected)[i];if(task.kind==='recurring'){if(!data.recurringDone[selected])data.recurringDone[selected]={};data.recurringDone[selected][task.recurringId]=el.checked}else{data.routines[selected][task.index].done=el.checked}save();render()}));$('taskArea').querySelectorAll('[data-delete]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();const i=+el.dataset.delete;const task=tasksFor(selected)[i];if(task.kind==='recurring'){if(!data.recurringSkipped[selected])data.recurringSkipped[selected]=[];if(!data.recurringSkipped[selected].includes(task.recurringId))data.recurringSkipped[selected].push(task.recurringId)}else{data.routines[selected].splice(task.index,1);if(!data.routines[selected].length)delete data.routines[selected]}save();render()}));}
+  $('progressText').textContent=done+'/'+arr.length;$('progressBar').style.width=(arr.length?done/arr.length*100:0)+'%';
+  $('markDone').style.opacity=state==='done'?'1':'.82';$('markMissed').style.opacity=state==='missed'?'1':'.82';
+ }
+ function render(){renderCalendar();renderDay();}
+ function renderHabitTracker(){
+  const y=habitMonth.getFullYear(),m=habitMonth.getMonth(),daysInMonth=new Date(y,m+1,0).getDate();
+  $('habitMonthName').textContent=monthNames[m]+' '+y;
+  const habits=(data.recurring||[]);
+  if(!habits.length){$('habitTracker').innerHTML='<div class="tracker-empty">Todavía no has creado hábitos recurrentes. Crea uno desde el calendario para verlo aquí.</div>';$('habitList').innerHTML='<div class="notice">Cuando crees hábitos semanales o diarios, aparecerán en esta zona.</div>';return}
+  let html='<table class="tracker"><thead><tr><th>Hábito</th>';
+  for(let day=1;day<=daysInMonth;day++)html+=`<th>${day}</th>`;
+  html+='</tr></thead><tbody>';
+  habits.forEach(h=>{html+='<tr><td>'+escapeHTML(h.text)+'</td>';for(let day=1;day<=daysInMonth;day++){
+    const d=new Date(y,m,day),key=fmt(d),scheduled=key>=h.startDate&&h.days.includes(d.getDay())&&!(data.recurringSkipped[key]||[]).includes(h.id);
+    if(!scheduled){html+='<td class="cell na" aria-label="No corresponde"></td>';continue}
+    const done=!!((data.recurringDone[key]||{})[h.id]);const future=key>todayKey;const cls=done?'done':future?'future':'';
+    html+=`<td class="cell ${cls}" data-habit="${h.id}" data-key="${key}" role="button" tabindex="${future?'-1':'0'}" aria-label="${escapeHTML(h.text)} ${day}: ${done?'cumplido':future?'futuro':'no cumplido'}" title="${day}: ${done?'Cumplido':future?'Aún no llega':'No cumplido'}"></td>`;
+  }html+='</tr>'});
+  html+='</tbody></table>';$('habitTracker').innerHTML=html;
+  $('habitTracker').querySelectorAll('td[data-habit]').forEach(cell=>{const toggle=()=>{const key=cell.dataset.key;if(key>todayKey)return;const id=cell.dataset.habit;if(!data.recurringDone[key])data.recurringDone[key]={};data.recurringDone[key][id]=!data.recurringDone[key][id];save();renderHabitTracker();};cell.addEventListener('click',toggle);cell.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}})});
+  $('habitList').innerHTML=habits.map(h=>`<div class="task"><span class="tasktext">${escapeHTML(h.text)}</span><span class="status">${h.days.length===7?'Diario':h.days.map(d=>['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'][d]).join(', ')}</span></div>`).join('');
+ }
+ function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+ function renderStats(){ $('statsYear').textContent=statsYear;const all=[];for(let m=0;m<12;m++)all.push(...monthKeys(statsYear,m));const c=getCounts(all);$('yearDone').textContent=c.done;$('yearMissed').textContent=c.missed;$('yearPending').textContent=c.pending;
+  $('monthStats').innerHTML=monthNames.map((name,m)=>{const c=getCounts(monthKeys(statsYear,m));const total=c.done+c.missed+c.pending;const pct=total?Math.round(c.done/total*100):0;return `<div class="monthline"><span>${name}</span><div class="mini"><div style="width:${pct}%"></div></div><strong>${c.done}</strong></div>`}).join('');
+ }
+ $('prevMonth').addEventListener('click',()=>{current.setMonth(current.getMonth()-1);selected=fmt(new Date(current.getFullYear(),current.getMonth(),1));render()});$('nextMonth').addEventListener('click',()=>{current.setMonth(current.getMonth()+1);selected=fmt(new Date(current.getFullYear(),current.getMonth(),1));render()});$('goToday').addEventListener('click',()=>{current=new Date(today.getFullYear(),today.getMonth(),1);selected=todayKey;render()});
+ $('addTask').addEventListener('click',()=>{const val=$('taskInput').value.trim();if(!val)return;if(!data.routines[selected])data.routines[selected]=[];data.routines[selected].push({text:val,done:false});$('taskInput').value='';save();render()});$('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('addTask').click()});
+ $('repeatFrequency').addEventListener('change',()=>{$('weekdayPicks').classList.toggle('hide',$('repeatFrequency').value!=='custom')});
+ $('addRecurring').addEventListener('click',()=>{const val=$('repeatInput').value.trim();if(!val){alert('Escribe el nombre del hábito.');return}const freq=$('repeatFrequency').value;let days;if(freq==='daily')days=[0,1,2,3,4,5,6];else if(freq==='weekly')days=[dateFrom(selected).getDay()];else days=[...$('weekdayPicks').querySelectorAll('input:checked')].map(x=>+x.value);if(!days.length){alert('Selecciona al menos un día de la semana.');return}if(!Array.isArray(data.recurring))data.recurring=[];data.recurring.push({id:'h'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),text:val,startDate:selected,days});$('repeatInput').value='';$('repeatFrequency').value='weekly';$('weekdayPicks').classList.add('hide');$('weekdayPicks').querySelectorAll('input').forEach(x=>x.checked=false);save();render();renderHabitTracker();alert('Hábito recurrente guardado. Aparecerá en las fechas seleccionadas desde este día.');});
+ $('repeatInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('addRecurring').click()});
+
+ $('markDone').addEventListener('click',()=>{data.statuses[selected]='done';save();render()});$('markMissed').addEventListener('click',()=>{data.statuses[selected]='missed';save();render()});$('clearStatus').addEventListener('click',()=>{delete data.statuses[selected];save();render()});
+ $('tabCalendar').addEventListener('click',()=>switchTab('calendar'));$('tabHabits').addEventListener('click',()=>switchTab('habits'));$('tabStats').addEventListener('click',()=>switchTab('stats'));$('habitPrevMonth').addEventListener('click',()=>{habitMonth.setMonth(habitMonth.getMonth()-1);renderHabitTracker()});$('habitNextMonth').addEventListener('click',()=>{habitMonth.setMonth(habitMonth.getMonth()+1);renderHabitTracker()});$('prevYear').addEventListener('click',()=>{statsYear--;renderStats()});$('nextYear').addEventListener('click',()=>{statsYear++;renderStats()});
+ $('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({app:'My Routine',version:2,exportedAt:new Date().toISOString(),...data},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='my-routine-respaldo-'+todayKey+'.json';a.click();URL.revokeObjectURL(url)});
+ $('importBtn').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const obj=JSON.parse(await file.text());if(!obj||typeof obj.routines!=='object'||typeof obj.statuses!=='object')throw new Error('Formato incorrecto');if(!confirm('Esto reemplazará los datos actuales de My Routine por los del respaldo. ¿Continuar?'))return;data={routines:obj.routines,statuses:obj.statuses,recurring:Array.isArray(obj.recurring)?obj.recurring:[],recurringDone:obj.recurringDone||{},recurringSkipped:obj.recurringSkipped||{}};save();render();renderStats();renderHabitTracker();alert('Respaldo restaurado correctamente.')}catch(err){alert('No se pudo importar. Selecciona un respaldo JSON válido de My Routine.')}finally{e.target.value=''}});
+ render();
+ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('No se pudo activar el modo offline:', err)));
+ }
+})();
+</script>
+</body>
+</html>
